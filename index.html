@@ -1,0 +1,108 @@
+<html>
+<head>
+<title>Birthday Checker</title>
+<style>
+/* General Reset */
+* {
+  font-family: 'Segoe UI', Calibri, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+  background: linear-gradient(135deg, #d8bfd8, #e6e6fa);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container */
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 600px;
+}
+
+/* Heading */
+h1 {
+  font-size: 60px;
+  color: #6a5acd;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Form styling to align buttons in one line */
+form {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* spacing between buttons */
+}
+
+/* Buttons */
+input[type=submit]{padding:15px 40px;border-radius:10px;border:none;font-size:24px;font-weight:bold;cursor:pointer;background:linear-gradient(135deg,#9370db,#6a5acd);color:white;transition:all 0.3s ease;box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+
+input[type=submit]:hover {
+  background: linear-gradient(135deg, #6a5acd, #483d8b);
+  transform: scale(1.05);
+}
+
+/* Message Display */
+h2#msg {
+  margin-top: 30px;
+  font-size: 28px;
+  color: #4b0082;
+  background: #f3f0ff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(106,90,205,0.2);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Birthday Invite</h1>
+  <form onsubmit="operation()">
+    <input type="submit" value="Add"/>
+    <input type="submit" value="Remove"/>
+    <input type="submit" value="Show"/>
+  </form>
+  <h2 id="msg"></h2>
+</div>
+
+<script>
+let friends=["sagar","kamal"];
+
+function operation() {
+  event.preventDefault();
+  let action=document.activeElement.value;
+  let msg=document.getElementById("msg");
+
+  if(action==="Add") {
+    let n=prompt("Enter Name to be added ");
+    if(n.trim()!=="") {
+      friends.push(n);
+    }
+  }
+  else if(action==="Remove") {
+    let n=prompt("Enter name to be removed");
+    if (n.trim()!="") {
+      let pos=friends.indexOf(n);
+      if (pos!==-1)
+        friends.splice(pos,1);
+      else
+        alert(n+ " not found");
+    }
+  }
+  else if(action==="Show") {
+    msg.innerHTML=friends.join(", ");
+  }
+}
+</script>
+</body>
+</html>
